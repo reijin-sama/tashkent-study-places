@@ -96,6 +96,8 @@ noise: { level: "quiet",      text: "Generally quiet." },
 - `status` values: `"available"`, `"limited"`, `"not-available"`, `"needs-confirmation"`
 - `level` (noise): `"quiet"`, `"moderate"`, `"busy"`, `"needs-confirmation"`
 - Any field set to `null` shows **Needs confirmation** on the website.
+- `additional: []` (an empty list) hides the "Additional information" section, for when there is nothing to add.
+- For places without offers, use the standard wording: "No special discounts, loyalty programmes, or promotions currently known."
 - `budget.minPrice` is the lowest starting price in UZS. Price sorting and the budget filter use it.
 - If Google pins a place in the wrong spot, add exact coordinates, e.g.
   `coords: [41.3127, 69.2496],`. To get them, right-click the spot in Google Maps and click the numbers.

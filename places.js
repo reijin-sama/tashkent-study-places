@@ -11,6 +11,9 @@
  *    budget.free                : true if the place is free (shows "Free" / "Free for students")
  *
  *  Any field set to null is shown on the website as "Needs confirmation".
+ *  additional: [] (an empty list) means "nothing to add": the section is hidden.
+ *  For places without offers, promotions uses the standard wording:
+ *    "No special discounts, loyalty programmes, or promotions currently known." 
  *
  *  Photos live in images/<slug>/1.jpg, 2.jpg ... (1.jpg is the main photo),
  *  with matching small versions 1-thumb.jpg, 2-thumb.jpg ...
@@ -101,7 +104,7 @@ window.PLACES = [
     },
     environment: "Suitable for individual study, short work sessions, and meeting with classmates.",
     noise: { level: "busy", text: "Can become noisy during lunch and dinner hours." },
-    wifi: { status: "needs-confirmation", text: "Needs confirmation." },
+    wifi: { status: "not-available", text: "Not available." },
     power: { status: "available", text: "Available." },
     hours: { status: "known", lines: ["08:00–23:00"] },
     crowd: "The branch next to Webster can be somewhat crowded. The Tashkent City Mall branch usually has available seating.",
@@ -110,7 +113,9 @@ window.PLACES = [
       "Orders placed through the Bon! mobile app receive 3% cashback.",
       "After 22:00, customers can receive free pastries at Bon! locations."
     ],
-    additional: null,
+    additional: [
+      "Offers a variety of bakery products, snacks, and meals throughout the day, so visitors can find both drinks and food in one place."
+    ],
     photos: 2
   },
 
@@ -142,7 +147,9 @@ window.PLACES = [
       "Occasional affordable combo offers are available.",
       "Purchasing a Costa-branded water bottle provides a 5,000 UZS discount on each order."
     ],
-    additional: null,
+    additional: [
+      "Offers seasonal and themed drinks for different holidays and occasions."
+    ],
     photos: 6
   },
 
@@ -162,7 +169,7 @@ window.PLACES = [
     },
     environment: "More suitable for short study sessions and laptop work when seating is available.",
     noise: { level: "moderate", text: "Usually not too noisy, although it depends on the number of visitors." },
-    wifi: { status: "needs-confirmation", text: "Needs confirmation." },
+    wifi: { status: "available", text: "Available." },
     power: { status: "available", text: "Available." },
     hours: { status: "known", lines: ["08:00–00:00"] },
     crowd: "Most branches are generally not very crowded.",
@@ -173,7 +180,9 @@ window.PLACES = [
       "100% discount: 12,000,000 UZS",
       "Each card can be used once per day for one portion of coffee and one dessert. However, the high initial cost makes these cards less accessible and not particularly beneficial for students on a limited budget."
     ],
-    additional: null,
+    additional: [
+      "Offers different board games that visitors can enjoy with friends and family."
+    ],
     photos: 5
   },
 
@@ -193,7 +202,7 @@ window.PLACES = [
     },
     environment: "Suitable for studying and working, including longer study sessions.",
     noise: { level: "quiet", text: "Generally quiet, as many visitors come specifically to study or work." },
-    wifi: { status: "needs-confirmation", text: "Needs confirmation." },
+    wifi: { status: "not-available", text: "Not available." },
     power: { status: "limited", text: "Available, but limited in number." },
     hours: { status: "known", lines: ["09:00–00:00"] },
     crowd: "Usually not too crowded, but the location is relatively small, so the number of available seats is limited.",
@@ -202,7 +211,9 @@ window.PLACES = [
       "Yess! Coffee’s discount cards and offers are applicable.",
       "Book Cafe does not currently offer many additional promotions."
     ],
-    additional: null,
+    additional: [
+      "Offers a selection of books that visitors can read while spending time at the café."
+    ],
     photos: 4
   },
 
@@ -224,10 +235,13 @@ window.PLACES = [
     noise: { level: "quiet", text: "Generally quiet and not noisy." },
     wifi: { status: "available", text: "Available." },
     power: { status: "available", text: "Available." },
-    hours: { status: "needs-confirmation", lines: [] },
+    hours: { status: "known", lines: ["08:30–19:30"] },
     crowd: "Usually not very crowded.",
     promotions: ["No special discounts, loyalty programmes, or promotions currently known."],
-    additional: null,
+    additional: [
+      "Offers a cozy atmosphere and a comfortable environment for studying or working.",
+      "The staff are also friendly."
+    ],
     photos: 4
   },
 
@@ -248,11 +262,14 @@ window.PLACES = [
     },
     environment: "A dedicated study environment suitable for individual studying and working.",
     noise: { level: "quiet", text: "Generally very quiet." },
-    wifi: { status: "needs-confirmation", text: "Available (needs confirmation)." },
+    wifi: { status: "available", text: "Available." },
     power: { status: "available", text: "Available next to study desks." },
-    hours: { status: "needs-confirmation", lines: [] },
+    hours: { status: "known", lines: ["09:00–20:00"] },
     crowd: "Usually not very crowded, but can become busier during exam periods.",
-    promotions: null,
+    promotions: [
+      "No special discounts, loyalty programmes, or promotions currently known.",
+      "Access is intended for Webster University students."
+    ],
     additional: [
       "Students can access books and other study materials inside the library.",
       "Materials can be used within the library but cannot be borrowed to take home (based on currently available information)."
@@ -285,7 +302,7 @@ window.PLACES = [
       "Alternatively, orders can be placed through the mobile app at the location.",
       "App orders provide 6% cashback."
     ],
-    additional: null,
+    additional: [],
     photos: 4
   },
 
@@ -306,15 +323,18 @@ window.PLACES = [
     },
     environment: "A reading-focused environment suitable for studying. Many visitors come specifically to read and study.",
     noise: { level: "quiet", text: "Generally quiet." },
-    wifi: { status: "available", text: "Available." },
+    wifi: { status: "available", text: "Free Wi-Fi is available." },
     power: { status: "available", text: "Available." },
-    hours: { status: "known", lines: ["Daily, 10:00–21:00"] },
+    hours: { status: "known", lines: ["10:00–21:00 daily, except public holidays and the last Tuesday of each month."] },
     crowd: "May become busier during children’s activities, events, and after-school hours.",
-    promotions: null,
+    promotions: ["No special discounts, loyalty programmes, or promotions currently known."],
     additional: [
+      "Entry and use of reading rooms are free; no registration is required for visiting.",
       "Visitors can select books to read or use inside the library.",
-      "To borrow books and take them home, visitors may need to leave their ID or passport at the library.",
-      "Borrowing conditions are still awaiting confirmation."
+      "A library card is required to borrow books.",
+      "A passport/ID and Tashkent registration are needed for a library card.",
+      "Free computer access is available for 90 minutes without prior registration.",
+      "Free Wi-Fi and power outlets are available."
     ],
     photos: 6
   },
@@ -334,12 +354,15 @@ window.PLACES = [
       free: false
     },
     environment: "Has study desks and computer spaces. There are more computers available than empty desks.",
-    noise: { level: "needs-confirmation", text: "Can get crowded." },
-    wifi: { status: "needs-confirmation", text: "Needs confirmation." },
+    noise: { level: "quiet", text: "Generally quiet." },
+    wifi: { status: "not-available", text: "Wi-Fi is not available." },
     power: { status: "available", text: "Available next to the desks." },
     hours: { status: "needs-confirmation", lines: [] },
-    crowd: null,
-    promotions: null,
+    crowd: "The first floor can get quite crowded, especially around the computer areas. The third and fourth floors are generally less crowded.",
+    promotions: [
+      "No special discounts, loyalty programmes, or promotions currently known.",
+      "The library already offers affordable access."
+    ],
     additional: [
       "Affordable food options are available nearby.",
       "Registration/payment is handled through the administration."
@@ -366,9 +389,12 @@ window.PLACES = [
     wifi: { status: "available", text: "Available." },
     power: { status: "available", text: "Available." },
     hours: { status: "known", lines: ["Mon–Fri: 07:00–23:00", "Sat–Sun: 08:00–23:00"] },
-    crowd: null,
-    promotions: null,
-    additional: null,
+    crowd: "Usually not too crowded. However, since the café is quite small, finding an available seat may be difficult during the evening.",
+    promotions: ["No special discounts, loyalty programmes, or promotions currently known."],
+    additional: [
+      "Offers a selection of drinks, including some less common options.",
+      "Its Korean-inspired style gives the place a distinctive atmosphere."
+    ],
     photos: 3
   }
 ];

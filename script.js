@@ -303,10 +303,11 @@
         ${promotionsHTML(p.promotions)}
       </section>
 
+      ${Array.isArray(p.additional) && p.additional.length === 0 ? "" : `
       <section class="section">
         <h3>${icon("info")}Additional information</h3>
         ${listOrNC(p.additional)}
-      </section>
+      </section>`}
 
       <p class="detail__end">Information from first-hand student research. Details can change, so check with the venue before a long study session.</p>
     `;
